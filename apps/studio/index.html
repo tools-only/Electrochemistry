@@ -8,90 +8,94 @@
   </head>
   <body>
     <div class="app">
-      <header class="topbar">
-        <div class="brand">
-          <div class="brand-mark">Forge</div>
-          <div class="brand-title">
-            <div class="title">Harness Studio</div>
-            <div class="subtitle">Archetype-driven harness shaping</div>
-          </div>
+      <section class="hero" id="heroView">
+        <div class="hero-content">
+          <div class="hero-title">选择原型</div>
+          <div class="hero-subtitle">一个选择决定你的协作方法论</div>
         </div>
-        <div class="mode">
-          <span class="mode-label">模式</span>
-          <button class="mode-btn" data-mode="dual">Operator + Reviewer</button>
-        </div>
-      </header>
+        <div class="card-row hero-cards" id="cardRow"></div>
+      </section>
 
-      <main class="layout">
-        <section class="panel left">
-          <div class="panel-header">
-            <div class="panel-title">原型卡</div>
-            <div class="panel-subtitle">选择或自创一个协作原型</div>
+      <section class="detail hidden" id="detailView">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark">Forge</div>
+            <div class="brand-title">
+              <div class="title">Harness Studio</div>
+              <div class="subtitle">Archetype-driven harness shaping</div>
+            </div>
           </div>
-
-          <div class="card-row" id="cardRow"></div>
-
-          <div class="panel-divider"></div>
-
-          <div class="panel-header">
-            <div class="panel-title">原型维度</div>
-            <div class="panel-subtitle">选择后可调整数值（0~1）</div>
+          <div class="mode">
+            <button class="mode-btn" id="backBtn">返回选择</button>
           </div>
-
-          <div class="spec-list" id="specList"></div>
-        </section>
-
-        <section class="panel center">
-          <div class="panel-header">
-            <div class="panel-title">自创原型卡</div>
-            <div class="panel-subtitle">最简维度即可形成有效 harness prior</div>
+          <div class="mode">
+            <span class="mode-label">模式</span>
+            <button class="mode-btn" data-mode="dual">Operator + Reviewer</button>
           </div>
+        </header>
 
-          <form class="form" id="createForm">
-            <label class="field">
-              <span>原型名</span>
-              <input name="name" type="text" placeholder="例如：档案官+" required />
-            </label>
+        <main class="layout">
+          <section class="panel left">
+            <div class="panel-header">
+              <div class="panel-title">原型维度</div>
+              <div class="panel-subtitle">调整数值以微调 harness prior</div>
+            </div>
 
-            <label class="field">
-              <span>描述</span>
-              <textarea name="desc" rows="2" placeholder="一句话说明协作倾向"></textarea>
-            </label>
+            <div class="spec-list" id="specList"></div>
+          </section>
 
-            <div class="field-group" id="createDims"></div>
+          <section class="panel center">
+            <div class="panel-header">
+              <div class="panel-title">自创原型卡</div>
+              <div class="panel-subtitle">仅在自定义时出现</div>
+            </div>
 
-            <button class="primary" type="submit">创建并选中</button>
-          </form>
-        </section>
+            <form class="form" id="createForm">
+              <label class="field">
+                <span>原型名</span>
+                <input name="name" type="text" placeholder="例如：档案官+" required />
+              </label>
 
-        <section class="panel right">
-          <div class="panel-header">
-            <div class="panel-title">预期行为演示</div>
-            <div class="panel-subtitle">基于当前维度值的预定义演示</div>
-          </div>
+              <label class="field">
+                <span>描述</span>
+                <textarea name="desc" rows="2" placeholder="一句话说明协作倾向"></textarea>
+              </label>
 
-          <div class="preview">
-            <div class="preview-frame">
-              <div class="preview-label" id="previewLabel">未选择原型</div>
-              <video id="previewVideo" muted autoplay loop playsinline>
-                <source src="./assets/video/placeholder.mp4" type="video/mp4" />
-              </video>
-              <div class="preview-overlay">
-                <div class="preview-text" id="previewText">
-                  选择原型卡后展示该维度配置下的行为预演
+              <div class="field-group" id="createDims"></div>
+
+              <button class="primary" type="submit">创建并选中</button>
+            </form>
+          </section>
+
+          <section class="panel right">
+            <div class="panel-header">
+              <div class="panel-title">预期行为演示</div>
+              <div class="panel-subtitle">基于当前维度值的预定义演示</div>
+            </div>
+
+            <div class="preview">
+              <div class="preview-frame">
+                <div class="preview-label" id="previewLabel">未选择原型</div>
+                <video id="previewVideo" muted autoplay loop playsinline>
+                  <source src="./assets/video/placeholder.mp4" type="video/mp4" />
+                </video>
+                <div class="preview-overlay">
+                  <div class="preview-text" id="previewText">
+                    选择原型卡后展示该维度配置下的行为预演
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="preview-tabs">
-              <button class="tab active" data-scenario="ambiguity">模糊需求</button>
-              <button class="tab" data-scenario="research">研究任务</button>
-              <button class="tab" data-scenario="execution">执行任务</button>
-              <button class="tab" data-scenario="review">评审视角</button>
+              <div class="preview-tabs">
+                <button class="tab active" data-scenario="ambiguity">模糊需求</button>
+                <button class="tab" data-scenario="research">研究任务</button>
+                <button class="tab" data-scenario="execution">执行任务</button>
+                <button class="tab" data-scenario="review">评审视角</button>
+              </div>
             </div>
-          </div>
-        </section>
-      </main>
+          </section>
+        </main>
+      </section>
     </div>
 
     <script src="./app.js"></script>

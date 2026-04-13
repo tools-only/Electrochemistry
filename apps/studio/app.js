@@ -64,6 +64,20 @@ const archetypes = [
       style_sensitivity: 0.9,
     },
   },
+  {
+    id: "custom",
+    name: "自定义原型",
+    desc: "进入详细配置界面，创建你的协作原型。",
+    tags: ["自创", "精细设定", "进入编辑"],
+    dims: {
+      memory_depth: 0.5,
+      evidence_bar: 0.5,
+      openness: 0.5,
+      autonomy: 0.5,
+      decomposition: 0.5,
+      style_sensitivity: 0.5,
+    },
+  },
 ];
 
 let selected = null;
@@ -75,6 +89,9 @@ const createDims = document.getElementById("createDims");
 const previewLabel = document.getElementById("previewLabel");
 const previewText = document.getElementById("previewText");
 const previewVideo = document.getElementById("previewVideo");
+const heroView = document.getElementById("heroView");
+const detailView = document.getElementById("detailView");
+const backBtn = document.getElementById("backBtn");
 
 function renderCards() {
   cardRow.innerHTML = "";
@@ -106,8 +123,12 @@ function renderCards() {
     wrap.addEventListener("click", () => {
       selected = card;
       renderCards();
-      renderSpecs();
-      updatePreview();
+      if (card.id === "custom") {
+        heroView.classList.add("hidden");
+        detailView.classList.remove("hidden");
+        renderSpecs();
+        updatePreview();
+      }
     });
     cardRow.appendChild(wrap);
   });
@@ -206,7 +227,7 @@ function bindCreateForm() {
       tags: ["自定义", "可调整"],
       dims,
     };
-    archetypes.push(custom);
+    archetypes.splice(archetypes.length - 1, 0, custom);
     selected = custom;
     renderCards();
     renderSpecs();
@@ -221,3 +242,8 @@ renderSpecs();
 renderCreateDims();
 bindTabs();
 bindCreateForm();
+
+backBtn.addEventListener("click", () => {
+  detailView.classList.add("hidden");
+  heroView.classList.remove("hidden");
+});
