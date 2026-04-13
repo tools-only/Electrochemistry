@@ -35,18 +35,30 @@
         </header>
 
         <main class="layout">
-          <section class="panel left">
+          <section class="panel canvas">
             <div class="panel-header">
-              <div class="panel-title">原型维度</div>
-              <div class="panel-subtitle">调整数值以微调 harness prior</div>
+              <div class="panel-title">原型画布</div>
+              <div class="panel-subtitle">用按钮设定每个维度的强度</div>
             </div>
 
-            <div class="spec-list" id="specList"></div>
+            <div class="canvas-grid" id="specList"></div>
           </section>
 
-          <section class="panel center">
+          <section class="panel sidecar">
             <div class="panel-header">
-              <div class="panel-title">自创原型卡</div>
+              <div class="panel-title">维度说明</div>
+              <div class="panel-subtitle">场景含义与预期效果</div>
+            </div>
+
+            <div class="dimension-info" id="dimensionInfo">
+              <div class="info-title">尚未选择维度</div>
+              <div class="info-body">点击画布上的维度卡片以查看说明。</div>
+            </div>
+
+            <div class="panel-divider"></div>
+
+            <div class="panel-header">
+              <div class="panel-title">基础信息</div>
               <div class="panel-subtitle">仅在自定义时出现</div>
             </div>
 
@@ -61,13 +73,11 @@
                 <textarea name="desc" rows="2" placeholder="一句话说明协作倾向"></textarea>
               </label>
 
-              <div class="field-group" id="createDims"></div>
-
               <button class="primary" type="submit">创建并选中</button>
             </form>
-          </section>
 
-          <section class="panel right">
+            <div class="panel-divider"></div>
+
             <div class="panel-header">
               <div class="panel-title">预期行为演示</div>
               <div class="panel-subtitle">基于当前维度值的预定义演示</div>

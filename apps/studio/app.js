@@ -1,10 +1,46 @@
 const DIM_KEYS = [
-  { key: "memory_depth", label: "记忆纵深" },
-  { key: "evidence_bar", label: "证据门槛" },
-  { key: "openness", label: "开放度" },
-  { key: "autonomy", label: "自治强度" },
-  { key: "decomposition", label: "拆解强度" },
-  { key: "style_sensitivity", label: "品味敏感" },
+  {
+    key: "memory_depth",
+    label: "记忆纵深",
+    legend: "长期记忆进入当前任务的程度",
+    detail:
+      "高：更主动调用历史偏好与长期目标。低：更就事论事，减少旧记忆干扰。",
+  },
+  {
+    key: "evidence_bar",
+    label: "证据门槛",
+    legend: "对来源可信度与可验证性的要求",
+    detail:
+      "高：优先权威来源，评估更严谨。低：允许启发式与探索性信息。",
+  },
+  {
+    key: "openness",
+    label: "开放度",
+    legend: "允许多样来源与方法的程度",
+    detail:
+      "高：更开放多路径探索。低：更收敛保守，减少不确定来源。",
+  },
+  {
+    key: "autonomy",
+    label: "自治强度",
+    legend: "先做还是先问的倾向",
+    detail:
+      "高：更倾向先给方案或先执行可逆动作。低：更频繁确认后推进。",
+  },
+  {
+    key: "decomposition",
+    label: "拆解强度",
+    legend: "任务结构化与契约化程度",
+    detail:
+      "高：更倾向拆解与阶段计划。低：更直接响应，减少结构化环节。",
+  },
+  {
+    key: "style_sensitivity",
+    label: "品味敏感",
+    legend: "表达风格与偏好贴合度",
+    detail:
+      "高：更重视语气与风格贴合。低：更偏功能与效率。",
+  },
 ];
 
 const archetypes = [
@@ -85,6 +121,7 @@ let scenario = "ambiguity";
 
 const cardRow = document.getElementById("cardRow");
 const specList = document.getElementById("specList");
+const dimensionInfo = document.getElementById("dimensionInfo");
 const createDims = document.getElementById("createDims");
 const previewLabel = document.getElementById("previewLabel");
 const previewText = document.getElementById("previewText");
@@ -143,21 +180,36 @@ function renderSpecs() {
   DIM_KEYS.forEach((dim) => {
     const value = selected.dims[dim.key] ?? 0;
     const item = document.createElement("div");
-    item.className = "spec-item";
+    item.className = "dim-card";
     item.innerHTML = `
-      <div class="spec-label">
+      <div class="dim-header">
         <span>${dim.label}</span>
         <span>${value.toFixed(2)}</span>
       </div>
-      <div class="spec-bar"><span style="width:${value * 100}%"></span></div>
-      <input class="spec-input" type="range" min="0" max="1" step="0.01" value="${value}">
+      <div class="dim-legend">${dim.legend}</div>
+      <div class="dim-controls">
+        ${[0, 0.25, 0.5, 0.75, 1].map(
+          (v) =>
+            `<button class="dim-button${Math.abs(v - value) < 0.01 ? " selected" : ""}" data-value="${v}">${v.toFixed(2)}</button>`
+        ).join("")}
+      </div>
     `;
-    const slider = item.querySelector("input");
-    slider.addEventListener("input", (e) => {
-      const next = parseFloat(e.target.value);
-      selected.dims[dim.key] = next;
-      renderSpecs();
-      updatePreview();
+    item.addEventListener("click", () => {
+      document.querySelectorAll(".dim-card").forEach((card) => card.classList.remove("active"));
+      item.classList.add("active");
+      dimensionInfo.innerHTML = `
+        <div class="info-title">${dim.label}</div>
+        <div class="info-body">${dim.detail}</div>
+      `;
+    });
+    item.querySelectorAll(".dim-button").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const next = parseFloat(btn.dataset.value);
+        selected.dims[dim.key] = next;
+        renderSpecs();
+        updatePreview();
+      });
     });
     specList.appendChild(item);
   });
