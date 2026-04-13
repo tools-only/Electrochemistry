@@ -1,0 +1,13 @@
+[project]
+name = "harness-forge"
+version = "0.1.0"
+description = "Minimal MVP framework for archetype-driven harness specs."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+harness-forge = "harness_forge.cli:main"
+
+[tool.ruff]
+line-length = 100
